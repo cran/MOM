@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Produymna Ghose Majumdar Sangbartta Banerjee" />
+
+<meta name="date" content="2025-08-01" />
+
+<title>MOM</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">MOM</h1>
+<h4 class="author">Produymna Ghose Majumdar Sangbartta Banerjee</h4>
+<h4 class="date">2025-08-01</h4>
+
+
+
+<div id="introduction" class="section level1">
+<h1>Introduction</h1>
+<p>This package is mainly made to make some statistical inferences more
+handy. In this package, we want to cover some basic estimation and
+testing of hypotheses. We have, until now, added the method of moments,
+sampling interval range, and the most powerful test by the
+Neyman-Pearson lemma. This package is very simple to use, as easy as it
+much for beginners. In this vignette, we are going to discuss the theory
+behind the functions and utilities along with some examples in some
+cases.</p>
+<div id="method-of-moments" class="section level2">
+<h2>Method of Moments:</h2>
+<div id="theory" class="section level3">
+<h3>Theory:</h3>
+<p>In this method of estimation, we mainly equate the <span class="math inline">\(rth\)</span> sample moment(s) along with the rth
+order population moment. In brief, for estimating a vector valued
+parameter <span class="math inline">\(\theta=(\theta_1,\theta_2,\theta_3,...,\theta_s),
+s\ge1\)</span>, of a particular probability distribution <span class="math inline">\(f_\theta(x)\)</span> is nothing but any solution
+to the moment equation <span class="math display">\[E(X^r)=\frac1n
+\sum_ix_i^r\]</span></p>
+<p>or <span class="math display">\[E(X-E(X))^r=\frac1n\sum_i(x_i-x)^r\]</span></p>
+<p>for any <span class="math inline">\(r=1,2,3,..\)</span></p>
+<p>provided the expectation exists (at least up to the <span class="math inline">\(sth\)</span> order) and a solution exists</p>
+<p>Using this underlying theory, we have made the functions to get the
+method of moment estimates for the popular distribution.</p>
+</div>
+<div id="warning" class="section level3">
+<h3>Warning:</h3>
+<p>It requires a large number of samples; otherwise, it may give
+inaccurate results.</p>
+</div>
+<div id="functions" class="section level3">
+<h3>Functions:</h3>
+<p>beta_est, binom_est, chisq_test, exp_est, gamma_est, geom_est,
+lnorm_est, logarithmic_est, nbinom_est, norm_est, pois_est</p>
+</div>
+<div id="utility" class="section level3">
+<h3>Utility</h3>
+<p>These functions will calculate the method moments estimators of the
+parameters, along can also plot the histogram with the density curve
+with the estimated parameters</p>
+<p>For more, see the help files.</p>
+</div>
+</div>
+<div id="sampling-interval" class="section level2">
+<h2>Sampling Interval:</h2>
+<div id="motivation" class="section level3">
+<h3>Motivation:</h3>
+<p>In reality, we may deduce a statistic, which is useful in drawing
+meaningful inferences, but the sampling distribution for a particular
+statistic is unknown. Now, it may be useful to know the sampling
+interval of the statistic. For that, we are going to introduce a
+simulated sampling interval.</p>
+</div>
+<div id="function" class="section level3">
+<h3>Function:</h3>
+<p>sim_sam_int</p>
+<p>The function asks the user to specify a distribution from which a
+random sample is drawn and to specify a function of the random variables
+for which an approximate sampling Interval is to be provided. The
+function then uses the Monte Carlo simulation technique to provide an
+approximate sampling interval of the statistic.</p>
+<p>Although this function is inferior to other sophisticated techniques
+for dealing with this problem, it might come in handy for a
+beginner.</p>
+<p>Increasing the parameters n and sim. size user can get more accuracy,
+though it will take more time.</p>
+</div>
+<div id="example" class="section level3">
+<h3>Example:</h3>
+<ul>
+<li><strong><em>95% Sampling interval of sample mean from standard
+normal</em></strong></li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(MOM)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">sim_sam_int</span>(<span class="at">dist=</span><span class="st">&quot;normal&quot;</span>,<span class="at">pop.par=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>),<span class="at">FUN=</span>mean,<span class="at">side=</span><span class="st">&quot;both&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co">#&gt; Sampling Interval for Statistic </span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; Population Distribution:  normal </span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt; Parameter:  0 1 </span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt; Sample Size:  100 </span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; Confidence Coefficient:  0.95 </span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; Sampling Interval:  -0.1938635 0.1804689</span></span></code></pre></div>
+<ul>
+<li><strong><em>99% Sampling interval of sample sum from Bin(5,0.5) with
+sample size 1000 and more accuracy</em></strong></li>
+</ul>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">sim_sam_int</span>(<span class="at">dist=</span><span class="st">&quot;binomial&quot;</span>,<span class="at">pop.par=</span><span class="fu">c</span>(<span class="dv">5</span>,<span class="fl">0.5</span>),<span class="at">FUN=</span>sum,<span class="at">side=</span><span class="st">&quot;both&quot;</span>,<span class="at">conf.coeff=</span><span class="fl">0.99</span>,<span class="at">n=</span><span class="dv">1000</span>,<span class="at">sim.size=</span><span class="dv">2000</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co">#&gt; Sampling Interval for Statistic </span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; Population Distribution:  binomial </span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; Parameter:  5 0.5 </span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; Sample Size:  1000 </span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; Confidence Coefficient:  0.99 </span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; Sampling Interval:  2421.828 2582.099</span></span></code></pre></div>
+<p>You can also create a custom function using sample data and obtain
+the interval.</p>
+<ul>
+<li><strong><em>The sampling interval (with upper bound only) of the
+minimum order statistic for Uniform(0,1) distribution</em></strong></li>
+</ul>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>ord<span class="ot">=</span><span class="cf">function</span>(x) <span class="fu">return</span>(<span class="fu">min</span>(x))</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">sim_sam_int</span>(<span class="at">dist=</span><span class="st">&quot;unif&quot;</span>,<span class="at">pop.par=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>),<span class="at">FUN=</span>ord,<span class="at">side=</span><span class="st">&quot;upper&quot;</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; Sampling Interval for Statistic </span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; Population Distribution:  uniform </span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; Parameter:  0 1 </span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; Sample Size:  100 </span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; Confidence Coefficient:  0.95 </span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; Sampling Interval:  -Inf 0.02733347</span></span></code></pre></div>
+</div>
+</div>
+<div id="most-powerful-test" class="section level2">
+<h2>Most Powerful Test:</h2>
+<div id="theory-1" class="section level3">
+<h3>Theory:</h3>
+<p>Two renowned statisticians, <em>Jerzy Neyman</em> and <em>Egon
+Pearson</em> have proposed the “Neyman-Pearson Lemma”, which is used to
+determine the most powerful test (MP Test). The primary condition for
+applying this criterion is that the test must be simple vs simple.</p>
+<p>Suppose we have a sample <span class="math inline">\(x=(x_1,x_2,x_3,...,x_n)\)</span>. We want to test
+whether the data comes from the density <span class="math inline">\(f_\theta(.)\)</span> or <span class="math inline">\(g_\theta(.)\)</span>.</p>
+<p>So, the null hypothesis is <span class="math inline">\(H_0:\)</span>The data comes from <span class="math inline">\(f_\theta(.)\)</span></p>
+<p>vs the alternative hypothesis <span class="math inline">\(H_1\)</span>:The data comes from <span class="math inline">\(g_\theta(.)\)</span></p>
+<p>So, the MP critical region is given by: <span class="math display">\[W=\{x:\frac{f_{H_1}}{f_{H_0}} &gt;k\}
+\]</span></p>
+<p>We want a k such that <span class="math inline">\(P_{H_0}(W)=\alpha\)</span> , where <span class="math inline">\(\alpha\)</span> is the level of significance of
+the test.</p>
+<p>Now we will use a simulation to choose the value of <span class="math inline">\(k\)</span>.</p>
+<p>And the power of the test is given by <span class="math inline">\(P_{H_1}(W)\)</span></p>
+</div>
+<div id="function-1" class="section level3">
+<h3>Function:</h3>
+<p>sim_mp_test</p>
+<p>This function mainly takes the sample and the choice of null and
+alternative distributions. Then it generates samples from the null
+distribution and calculates the likelihood ratio. And find the 95th
+percentile value and choose it as <span class="math inline">\(k\)</span>.</p>
+<p>Then then calculate the likelihood ratios regarding the user given
+sample; if it is more than <span class="math inline">\(k\)</span>, it
+rejects the null hypothesis, otherwise not. If required, it can also
+calculate the power of the test, which is the maximum power that can be
+obtained for that case.</p>
+</div>
+<div id="example-1" class="section level3">
+<h3>Example:</h3>
+<ul>
+<li><strong><em>Test the data to see whether it comes from Normal (5,1)
+or Cauchy (5,1)</em></strong></li>
+</ul>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">sim_mp_test</span>(<span class="fu">c</span>(<span class="fl">2.5</span>,<span class="fl">5.8</span>,<span class="fl">8.5</span>,<span class="fl">3.6</span>,<span class="fl">6.7</span>),<span class="at">null.dist=</span><span class="st">&quot;normal&quot;</span>,<span class="at">null.par=</span><span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">1</span>),<span class="at">alter.dist=</span><span class="st">&quot;cauchy&quot;</span>,<span class="at">alter.par=</span><span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">1</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; The MP Test by NP Lemma </span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; Data:  2.5 5.8 8.5 3.6 6.7 </span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; Null Distribution:  normal </span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; Null Parameter:  5 1 </span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; Alternative Distribution:  cauchy </span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; Alternative Parameter:  5 1 </span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; Sample Size:  5 </span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; Significance Level:  0.95 </span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; Decision:  Reject null hypothesis </span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; Power:  1</span></span></code></pre></div>
+<ul>
+<li><strong><em>Test the data to see whether it comes from
+Uniform(0.5,1) or Uniform(0,1) at 90% level</em></strong></li>
+</ul>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">sim_mp_test</span>(<span class="fu">runif</span>(<span class="dv">100</span>),<span class="at">null.dist=</span><span class="st">&quot;uniform&quot;</span>,<span class="at">null.par=</span><span class="fu">c</span>(<span class="fl">0.5</span>,<span class="dv">1</span>),<span class="at">alter.dist=</span><span class="st">&quot;uniform&quot;</span>,<span class="at">alter.par=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>),<span class="at">test.level=</span><span class="fl">0.9</span>,<span class="at">sim.size=</span><span class="dv">10</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; The MP Test by NP Lemma </span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; Data:  0.373562 0.2738595 0.6113875 0.1778065 0.467409 0.5865435 </span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; Null Distribution:  uniform </span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; Null Parameter:  0.5 1 </span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; Alternative Distribution:  uniform </span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; Alternative Parameter:  0 1 </span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; Sample Size:  100 </span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; Significance Level:  0.9 </span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; Decision:  Reject null hypothesis </span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; Power:  1</span></span></code></pre></div>
+<ul>
+<li><strong><em>Test the data where it comes from Poisson(2) or Poisson
+(3) at 95% level</em></strong></li>
+</ul>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">sim_mp_test</span>(<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">0</span>,<span class="dv">2</span>),<span class="at">null.dist=</span><span class="st">&quot;pois&quot;</span>,<span class="at">null.par=</span><span class="fu">c</span>(<span class="dv">2</span>),<span class="at">alter.dist=</span><span class="st">&quot;pois&quot;</span>,<span class="at">alter.par=</span><span class="fu">c</span>(<span class="dv">3</span>))</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt; The MP Test by NP Lemma </span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; Data:  2 1 3 0 2 </span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; Null Distribution:  poisson </span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; Null Parameter:  2 </span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; Alternative Distribution:  poisson </span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; Alternative Parameter:  3 </span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; Sample Size:  5 </span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; Significance Level:  0.95 </span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; Decision:  Reject null hypothesis </span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; Power:  1</span></span></code></pre></div>
+</div>
+<div id="warning-1" class="section level3">
+<h3>Warning:</h3>
+<p>The more you increase sim. size, you shall get more accuracy, but
+over-increasing in the discrete case may lead to failure of the test. In
+the discrete case, the power may not be accurate.</p>
+</div>
+</div>
+</div>
+<div id="conclusion" class="section level1">
+<h1>Conclusion:</h1>
+<p>We are trying to modify the package more; it is very basic and for
+beginners. We have kept in mind the layman users. So, we want to keep
+things simple and user-friendly as much as possible. We try to add more
+things to make it a more sophisticated tool for estimation and
+hypothesis. If you find any mistakes or have any suggestions, you can
+reach out by email (IDs are given in the package description).</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
